@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling and clean focus outlines for accessibility */
+html {
+  scroll-behavior: smooth;
+}
