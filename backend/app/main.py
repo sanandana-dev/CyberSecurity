@@ -36,7 +36,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Allow local React dev servers to communicate with the FastAPI backend
+# Allow local React dev servers and deployed Vercel frontend to communicate with the API
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -44,7 +44,9 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://cybersecurity-frontend-gfe8.vercel.app",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
